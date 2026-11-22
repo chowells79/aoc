@@ -103,9 +103,8 @@ maximalCliques nodes hasEdge =
 -- Explanation:
 --
 -- 1. Without the x0 parameter or removing elements from p0, this
---    would be a simple recursive search. Too simple. It would return
---    every maximal clique k! times, where k is the number of elements
---    in the clique.
+--    would be a simple recursive search, but it would return every
+--    ordering of each maximal clique separately.
 --
 -- 2. Removing elements from p0 without introducing x0 prevents
 --    duplicate results from being produced, but introduces
