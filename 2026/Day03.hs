@@ -52,8 +52,7 @@ solve2 g = sum
     [ 1
     | ((r1, c1) : t) <- tails $ toList g
     , (r2, c2) <- t
-    , r2 > r1
-    , c2 >= c1
+    , c2 > c1
     , let { dr = r2 - r1 ; dc = c2 - c1 }
     , g ! (r1 - dc, c1 + dr)
     , g ! (r2 - dc, c2 + dr)
