@@ -54,8 +54,8 @@ solve2 g = sum
     , (r2, c2) <- t
     , c2 > c1
     , let { dr = r2 - r1 ; dc = c2 - c1 }
-    , g ! (r1 - dc, c1 + dr)
-    , g ! (r2 - dc, c2 + dr)
+    , g ! (r1 + dc, c1 - dr)
+    , g ! (r2 + dc, c2 - dr)
     ]
 
 
