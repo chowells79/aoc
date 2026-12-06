@@ -120,5 +120,3 @@ main = do
 
     print $ solve1 inp
     print $ solve2 coords target inp
-
-    -- mapM_ print $ layout2 inp
