@@ -96,10 +96,8 @@ solve2 coords target graph = final M.! target
         l = layout graph
         r = reverse l
 
-        rotate (g1:g1s) = go (map pure g1) g1s
-          where
-            go acc [] = acc
-            go acc (g:gs) = go (zipWith (:) g acc) gs
+        rotate [] = []
+        rotate (g1:g1s) = foldl (flip $ zipWith (:)) (map pure g1) g1s
 
     valid locs = and [ locs M.! i == (x, y) | (i, (x, y)) <- coords ]
 
