@@ -68,12 +68,9 @@ layout g = top : rest
             | M.null avail = []
             | otherwise = row : rows avail' row
           where
-            (avail', row) = go avail id above
-            go a r [] = (a, r [])
-            go a r (u:us) = go a' (r . (c :)) us
-              where
-                c = fst . M.findMin . M.restrictKeys a $ g M.! u
-                a' = M.delete c a
+            row = map under above
+            under u = fst . M.findMin . M.restrictKeys avail $ g M.! u
+            avail' = M.withoutKeys avail $ S.fromList row
 
 middle :: [a] -> a
 middle s = go s s
